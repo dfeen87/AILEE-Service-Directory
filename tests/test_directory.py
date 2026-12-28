@@ -47,6 +47,13 @@ class DirectoryTests(unittest.TestCase):
             self.assertEqual(result['expired_or_opted_out'],1)
             self.assertEqual((out/'feed.json').read_bytes(),b'[]\n')
             self.assertEqual(list((out/'issuers').iterdir()),[])
+    def test_static_quickstart_and_fallback(self):
+        page=(ROOT/'index.html').read_text()
+        self.assertIn('ailee-verify service discover-url --url https://dfeen87.github.io/AILEE-Service-Directory/feed.json --trust trusted-keys.json --at "$(date +%s)"',page)
+        self.assertIn('Live counts appear when JavaScript is available',page)
+        self.assertIn('independently authenticated service keys',page)
+        self.assertIn('href="feed.json"',page)
+
     def test_empty_catalog(self):
         (self.root/'listings/provider.json').unlink()
         (self.root/'listings').rmdir()
