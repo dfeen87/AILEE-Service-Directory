@@ -29,6 +29,10 @@ def encode(value):
 
 
 def read_records(directory):
+    if directory.is_symlink():
+        raise ValueError("listing directory must not be a symlink")
+    if not directory.exists():
+        return []
     paths = sorted(directory.iterdir())
     if len(paths) > MAX_RECORDS:
         raise ValueError('too many listing files')

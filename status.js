@@ -1,4 +1,7 @@
-(async () => {
+let refreshing = false;
+async function refreshDirectory() {
+  if (refreshing) return;
+  refreshing = true;
   const target = document.getElementById('directory-status');
   try {
     const [statusResponse, feedResponse] = await Promise.all([
@@ -16,5 +19,9 @@
     target.textContent = `${providers} active provider listing(s) • ${requests} active request listing(s) • directory rebuilt ${new Date(status.generated_at*1000).toISOString()}. Feed and status bytes agree; signatures and trust still require your verifier.`;
   } catch (_) {
     target.textContent = 'Directory status unavailable or inconsistent. Refresh or verify the feed independently before using it.';
+  } finally {
+    refreshing = false;
   }
-})();
+}
+refreshDirectory();
+setInterval(refreshDirectory, 60000);
